@@ -19,14 +19,10 @@
 
 | 成员 | 负责模块 | 主要内容 |
 | --- | --- | --- |
-| 杨硕（A） | 数据层 + 学习概览 | `public/mock/dashboard.json`、`src/api/study.js`、概览页异步数据流 |
-| 马宏艳（B） | 词汇 | 20 个核心词、3 个待复习词、词汇卡交互 |
-| 陈上哲（C） | 听力 + 阅读 | `study.js` 超时/校验、两页三态与防竞态、`paperId`、骨架屏样式 |
-| 郭怡轩（D） | 写作 + 外壳 | 写作 JSON、写作页响应式样式、页脚团队信息 |
-
-> 说明：陈上哲的完整提交包含 8 个差异文件（`src/api/study.js`、`src/store/index.js`、两个 View、两个 JSON、`css/app.css`、`css/responsive.css`），已全部合入。
-
-## 运行
+| （A） | 数据层 + 学习概览 | `public/mock/dashboard.json`、`src/api/study.js`、概览页异步数据流 |
+| （B） | 词汇 | 20 个核心词、3 个待复习词、词汇卡交互 |
+| （C） | 听力 + 阅读 | `study.js` 超时/校验、两页三态与防竞态、`paperId`、骨架屏样式 |
+| （D） | 写作 + 外壳 | 写作 JSON、写作页响应式样式、页脚团队信息 |
 
 ```bash
 cd cet-field-notes
