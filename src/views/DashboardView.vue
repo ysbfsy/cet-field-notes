@@ -25,6 +25,18 @@
       </div>
     </header>
 
+    <div v-if="loading" class="card data-state">
+      正在加载学习数据…
+    </div>
+
+    <div v-else-if="error" class="card data-state data-state--error">
+      <p>{{ error }}</p>
+      <button class="button button--ghost button--small" type="button" @click="loadDashboard">
+        重新加载
+      </button>
+    </div>
+
+    <template v-else>
     <div class="dashboard-top">
       <section class="hero-card reveal" style="--i: 1" aria-labelledby="hero-title">
         <span class="tape tape--hero" aria-hidden="true"></span>
@@ -211,6 +223,7 @@
       <p>{{ quote.text }}<small>{{ quote.cn }}</small></p>
       <div class="quote-strip__sign"><span>— TODAY'S NOTE</span><span class="mono-label">PAGE 028</span></div>
     </section>
+    </template>
   </div>
 </template>
 

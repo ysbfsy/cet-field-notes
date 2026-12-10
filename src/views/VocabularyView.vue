@@ -53,10 +53,10 @@
               <div class="flashcard__face flashcard__front" :aria-hidden="flipped">
                 <div class="flashcard__top">
                   <span class="flashcard__number">CARD {{ cardNumber }} <i>/ {{ total }}</i></span>
-                  <span class="pill pill--acid">{{ word.tag }}</span>
+                  <span v-if="word.tag" class="pill pill--acid">{{ word.tag }}</span>
                 </div>
                 <div class="flashcard__center">
-                  <div class="flashcard__level">{{ word.level }}</div>
+                  <div v-if="word.level" class="flashcard__level">{{ word.level }}</div>
                   <h2 class="flashcard__word">{{ word.word }}</h2>
                   <div class="flashcard__phonetic">{{ word.phonetic }}<span>{{ word.pos }}</span></div>
                   <button
@@ -91,9 +91,9 @@
                     <p class="example-block__en" v-html="highlightedExample"></p>
                     <p class="example-block__cn">{{ word.exampleCn }}</p>
                   </div>
-                  <div class="memorize-grid">
-                    <div><span class="mono-label">搭配</span><p>{{ word.collocation }}</p></div>
-                    <div><span class="mono-label">记忆钩子</span><p>{{ word.hook }}</p></div>
+                  <div v-if="word.collocation || word.hook" class="memorize-grid">
+                    <div v-if="word.collocation"><span class="mono-label">搭配</span><p>{{ word.collocation }}</p></div>
+                    <div v-if="word.hook"><span class="mono-label">记忆钩子</span><p>{{ word.hook }}</p></div>
                   </div>
                 </div>
                 <div class="flashcard__bottom">

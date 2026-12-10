@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-10 08:30",
+  "updatedAt": "2026-12-10 14:25",
   "weekly": [
     {
       "label": "一",
@@ -58,40 +58,34 @@
   },
   "reviewWords": [
     {
-      "word": "substantial",
-      "phonetic": "/səbˈstænʃl/",
+      "word": "ubiquitous",
+      "phonetic": "/juːˈbɪkwɪtəs/",
       "pos": "adj.",
-      "meaning": "大量的；实质的；重大的",
-      "example": "We have made substantial progress in this project.",
-      "exampleCn": "我们在这个项目上取得了重大进展。",
-      "collocation": "substantial change / substantial amount",
-      "hook": "sub（under）+ stant（stand）→ 站得住、分量足",
+      "meaning": "无处不在的；普遍存在的",
+      "example": "Smartphones have become ubiquitous in modern life.",
+      "exampleCn": "智能手机在现代生活中已经无处不在。",
       "level": "CET-6",
-      "tag": "高频"
+      "tag": "核心"
     },
     {
-      "word": "perspective",
-      "phonetic": "/pəˈspektɪv/",
-      "pos": "n.",
-      "meaning": "视角；观点；远景",
-      "example": "Try to see the problem from a different perspective.",
-      "exampleCn": "试着换一个角度看待这个问题。",
-      "collocation": "from one’s perspective",
-      "hook": "per（through）+ spect（look）→ 看透、视角",
+      "word": "resilient",
+      "phonetic": "/rɪˈzɪliənt/",
+      "pos": "adj.",
+      "meaning": "有韧性的；能迅速恢复的",
+      "example": "Children are often more resilient than adults expect.",
+      "exampleCn": "孩子往往比大人以为的更有复原力。",
       "level": "CET-6",
-      "tag": "阅读"
+      "tag": "核心"
     },
     {
-      "word": "indispensable",
-      "phonetic": "/ˌɪndɪˈspensəbl/",
+      "word": "meticulous",
+      "phonetic": "/məˈtɪkjələs/",
       "pos": "adj.",
-      "meaning": "不可或缺的，必不可少的",
-      "example": "Books are indispensable for our lifelong learning.",
-      "exampleCn": "书籍对我们的终身学习必不可少。",
-      "collocation": "indispensable to / for",
-      "hook": "in（not）+ dispens（separate）→ 不能分开",
+      "meaning": "一丝不苟的；极其细心的",
+      "example": "She kept meticulous records of every experiment.",
+      "exampleCn": "她对每一次实验都做了极其细致的记录。",
       "level": "CET-6",
-      "tag": "写作"
+      "tag": "核心"
     }
   ],
   "quote": {
