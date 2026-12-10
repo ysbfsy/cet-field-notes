@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>CET Field Notes · 文档专用架构图</title>
+<style>
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0;
+    width: 1200px;
+    height: 760px;
+    background: #ffffff;
+    color: #111;
+    font-family: "Times New Roman", "SimSun", "Songti SC", serif;
+  }
+  .canvas { position: relative; width: 1200px; height: 760px; background: #fff; overflow: hidden; }
+  .panel {
+    position: absolute;
+    background: #fff;
+    border: 1.2px solid #111;
+  }
+  .panel__title {
+    position: absolute;
+    left: 20px;
+    top: 14px;
+    font-family: "SimHei", "Microsoft YaHei", sans-serif;
+    font-size: 22px;
+    font-weight: 700;
+    line-height: 1.2;
+  }
+  .box {
+    position: absolute;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 1px;
+    padding: 4px 7px;
+    background: #fff;
+    border: 1.1px solid #111;
+    border-radius: 0;
+    text-align: center;
+    line-height: 1.2;
+  }
+  .box b {
+    display: block;
+    font-family: "Times New Roman", "SimSun", serif;
+    font-size: 21px;
+    font-weight: 700;
+    word-break: keep-all;
+  }
+  .box small {
+    display: block;
+    font-size: 18px;
+    color: #333;
+    font-weight: 400;
+    word-break: keep-all;
+  }
+  .box .mono { font-family: Consolas, "Courier New", monospace; }
+
+  .step {
+    position: absolute;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 2px 5px;
+    background: #fff;
+    border: 1.1px solid #111;
+    font-family: Consolas, "Courier New", monospace;
+    font-size: 19px;
+    font-weight: 600;
+    line-height: 1.2;
+    text-align: center;
+  }
+  .step em {
+    position: absolute;
+    left: 5px;
+    top: 2px;
+    color: #777;
+    font-family: "Times New Roman", serif;
+    font-size: 10px;
+    font-style: normal;
+    font-weight: 400;
+  }
+
+  .edge-label {
+    position: absolute;
+    z-index: 5;
+    padding: 0 4px;
+    background: #fff;
+    color: #222;
+    font-size: 17px;
+    line-height: 1.2;
+    white-space: nowrap;
+    transform: translate(-50%, -50%);
+  }
+</style>
+</head>
+<body>
+<div class="canvas">
+
+  <!-- panel backgrounds -->
+  <section class="panel" style="left:20px;top:20px;width:300px;height:520px;">
+    <div class="panel__title">构建与启动</div>
+  </section>
+  <section class="panel" style="left:340px;top:20px;width:510px;height:520px;">
+    <div class="panel__title">Vue 2 应用运行</div>
+  </section>
+  <section class="panel" style="left:860px;top:20px;width:320px;height:520px;">
+    <div class="panel__title">数据层</div>
+  </section>
+  <section class="panel" style="left:20px;top:560px;width:1160px;height:180px;">
+    <div class="panel__title">页面加载顺序</div>
+  </section>
+
+  <!-- build -->
+  <div class="box" style="left:45px;top:90px;width:250px;height:62px;">
+    <b class="mono">package.json / npm</b>
+  </div>
+  <div class="box" style="left:45px;top:180px;width:250px;height:62px;">
+    <b>Vite 4.5</b>
+  </div>
+  <div class="box" style="left:45px;top:270px;width:250px;height:62px;">
+    <b class="mono">@vitejs/plugin-vue2</b>
+  </div>
+  <div class="box" style="left:45px;top:360px;width:250px;height:62px;">
+    <b class="mono">dist/</b>
+  </div>
+
+  <!-- app -->
+  <div class="box" style="left:360px;top:90px;width:130px;height:58px;">
+    <b class="mono" style="font-size:19px;">index.html</b>
+  </div>
+  <div class="box" style="left:510px;top:90px;width:160px;height:58px;">
+    <b class="mono" style="font-size:20px;">src/main.js</b>
+  </div>
+  <div class="box" style="left:690px;top:90px;width:140px;height:58px;">
+    <b style="font-size:21px;">App.vue</b>
+  </div>
+
+  <div class="box" style="left:360px;top:180px;width:130px;height:58px;">
+    <b style="font-size:19px;">Vue 2.7.16</b>
+  </div>
+  <div class="box" style="left:510px;top:180px;width:160px;height:58px;">
+    <b style="font-size:19px;">Vue Router 3</b>
+  </div>
+  <div class="box" style="left:690px;top:180px;width:140px;height:58px;">
+    <b class="mono" style="font-size:19px;">css/*.css</b>
+  </div>
+
+  <div class="box" style="left:360px;top:280px;width:150px;height:58px;">
+    <b class="mono" style="font-size:19px;">store/index.js</b>
+  </div>
+  <div class="box" style="left:530px;top:280px;width:150px;height:58px;">
+    <b class="mono" style="font-size:19px;">views/*.vue</b>
+  </div>
+  <div class="box" style="left:680px;top:380px;width:160px;height:58px;">
+    <b class="mono" style="font-size:16px;">components/*.vue</b>
+  </div>
+  <div class="box" style="left:360px;top:380px;width:150px;height:58px;">
+    <b style="font-size:19px;">localStorage</b>
+  </div>
+
+  <!-- data -->
+  <div class="box" style="left:880px;top:280px;width:190px;height:60px;">
+    <b class="mono" style="font-size:18px;">src/api/study.js</b>
+  </div>
+  <div class="box" style="left:1085px;top:280px;width:85px;height:60px;">
+    <b class="mono" style="font-size:18px;">fetch()</b>
+  </div>
+  <div class="box" style="left:880px;top:390px;width:290px;height:90px;">
+    <b class="mono" style="font-size:19px;">public/mock/*.json</b>
+    <small>5 个页面数据文件</small>
+  </div>
+  <div class="box" style="left:880px;top:490px;width:290px;height:45px;border-style:dashed;">
+    <b style="font-size:18px;">真实 REST API（后续）</b>
+  </div>
+
+  <!-- load order -->
+  <div class="step" style="left:40px;top:640px;width:140px;height:52px;"><em>01</em>index.html</div>
+  <div class="step" style="left:200px;top:640px;width:140px;height:52px;"><em>02</em>src/main.js</div>
+  <div class="step" style="left:360px;top:640px;width:140px;height:52px;"><em>03</em>App.vue</div>
+  <div class="step" style="left:520px;top:640px;width:140px;height:52px;"><em>04</em>Vue Router 3</div>
+  <div class="step" style="left:680px;top:640px;width:140px;height:52px;"><em>05</em>views/*.vue</div>
+  <div class="step" style="left:840px;top:640px;width:140px;height:52px;"><em>06</em>api/study.js</div>
+  <div class="step" style="left:1000px;top:640px;width:150px;height:52px;"><em>07</em>mock JSON</div>
+
+  <!-- arrows -->
+  <svg width="1200" height="760" viewBox="0 0 1200 760" style="position:absolute;inset:0;z-index:1;pointer-events:none;">
+    <defs>
+      <marker id="ar" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto" markerUnits="strokeWidth">
+        <path d="M0,0 L7,3.5 L0,7 z" fill="#111"></path>
+      </marker>
+      <marker id="ar-start" markerWidth="7" markerHeight="7" refX="1" refY="3.5" orient="auto" markerUnits="strokeWidth">
+        <path d="M7,0 L0,3.5 L7,7 z" fill="#111"></path>
+      </marker>
+    </defs>
+    <g fill="none" stroke="#111" stroke-width="1.1" stroke-linecap="square" stroke-linejoin="miter">
+      <!-- build -->
+      <path d="M170 152 V180" marker-end="url(#ar)"></path>
+      <path d="M170 242 V270" marker-end="url(#ar)"></path>
+      <path d="M170 332 V360" marker-end="url(#ar)"></path>
+
+      <!-- entry -->
+      <path d="M490 119 H510" marker-end="url(#ar)"></path>
+      <path d="M670 119 H690" marker-end="url(#ar)"></path>
+      <path d="M590 148 V180" marker-end="url(#ar)"></path>
+      <path d="M490 209 H510" marker-end="url(#ar)"></path>
+      <path d="M760 148 V180" marker-end="url(#ar)"></path>
+
+      <!-- app -->
+      <path d="M590 238 V280" marker-end="url(#ar)"></path>
+      <path d="M530 309 H510" marker-end="url(#ar)"></path>
+      <path d="M435 338 V380" marker-start="url(#ar-start)" marker-end="url(#ar)"></path>
+      <path d="M605 338 V355 H760 V380" marker-end="url(#ar)"></path>
+      <path d="M760 238 V258 H680 V280" stroke-dasharray="4 4" marker-end="url(#ar)"></path>
+
+      <!-- data -->
+      <path d="M680 309 H880" marker-end="url(#ar)"></path>
+      <path d="M1070 309 H1085" marker-end="url(#ar)"></path>
+      <path d="M1127 340 V390" marker-end="url(#ar)"></path>
+      <path d="M1025 480 V490" stroke-dasharray="4 4" marker-end="url(#ar)"></path>
+
+      <!-- order -->
+      <path d="M180 666 H200" marker-end="url(#ar)"></path>
+      <path d="M340 666 H360" marker-end="url(#ar)"></path>
+      <path d="M500 666 H520" marker-end="url(#ar)"></path>
+      <path d="M660 666 H680" marker-end="url(#ar)"></path>
+      <path d="M820 666 H840" marker-end="url(#ar)"></path>
+      <path d="M980 666 H1000" marker-end="url(#ar)"></path>
+    </g>
+  </svg>
+
+  <div class="edge-label" style="left:780px;top:292px;">getDashboard()</div>
+</div>
+</body>
+</html>

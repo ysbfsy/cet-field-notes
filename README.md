@@ -98,12 +98,16 @@ cet-field-notes/
 
 ## 项目文档
 
-- [正式表格版架构图 PNG](docs/architecture-formal.png)：白底细框、表头分区，适合直接插入实验报告。
-- [正式表格版源文件 HTML](docs/architecture-formal.html)：可编辑的表格版流程图，修改后用浏览器重新截图即可。
+- [文档专用架构图 PNG](docs/architecture-report.png)：按 A4 正文 15.4cm 宽度反推字号，2400×1520，插入 Word 后文字清晰。
+- [文档专用源文件 HTML](docs/architecture-report.html)：文档版的 HTML 源文件，修改后重新截图即可。
+- [全尺寸表格版 PNG](docs/architecture-formal.png)：信息更全，适合放在附录或大版面展示。
+- [全尺寸表格版源文件 HTML](docs/architecture-formal.html)：可编辑的表格版流程图。
 - [卡片版架构图 PNG](docs/architecture.png)：视觉更轻的展示版，适合 PPT。
 - [卡片版源文件 HTML](docs/architecture.html)：卡片版的可编辑源文件。
 - [四模块融合实验报告 DOCX](docs/CET-Field-Notes-四模块融合实验报告-最终版.docx)：包含分工核对、数据流、四个模块实现、交互矩阵、融合冲突、测试截图和复现命令。
 - [Vue 2 实现说明 DOCX](docs/CET-Field-Notes-Vue2-实现说明.docx)：早期按课程模板整理的技术说明，数据层部分以本 README 和融合报告为准。
+
+> Word 插入建议：使用“嵌入型”，宽度设为 **15.4cm**，锁定纵横比；不要拉伸到 16cm 以上，也不要在“压缩图片”里选“使用文档分辨率”。
 
 ## 快捷键
 

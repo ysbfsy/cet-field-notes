@@ -15,6 +15,7 @@
 
   var DATA = window.CET_DATA;
   var STORE = window.CETStore;
+  //这里是路由表
   var viewMap = {
     dashboard: "dashboard-view",
     vocabulary: "vocabulary-view",
