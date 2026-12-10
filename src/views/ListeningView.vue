@@ -8,19 +8,47 @@
       </div>
     </header>
 
-    <div v-if="loading" class="card data-state">
-      正在加载听力材料…
-    </div>
+    <!-- ① 加载中：骨架屏占住原来的位置，数据回来时页面不会“跳一下” -->
+    <section v-if="status === 'loading'" class="data-state reveal" style="--i: 1" aria-live="polite">
+      <div class="data-state__grid">
+        <div class="data-state__col">
+          <div class="skeleton skeleton--audio"></div>
+          <div class="skeleton skeleton--question"></div>
+          <div class="skeleton skeleton--question skeleton--short"></div>
+        </div>
+        <div class="data-state__col">
+          <div class="skeleton skeleton--side"></div>
+          <div class="skeleton skeleton--side skeleton--short"></div>
+        </div>
+      </div>
+      <p class="data-state__hint"><span class="live-dot"></span>正在读取 listening.json · LOADING</p>
+    </section>
 
-    <div v-else-if="error" class="card data-state data-state--error">
-      <p>{{ error }}</p>
-      <button class="button button--ghost button--small" type="button" @click="loadListening">
-        重新加载
-      </button>
-    </div>
+    <!-- ② 加载失败：说清楚哪里错了，并给一个重试按钮 -->
+    <section v-else-if="status === 'error'" class="data-state data-state--error reveal" style="--i: 1">
+      <div class="card data-state__card" role="alert">
+        <span class="data-state__badge"><app-icon name="info" :size="18"></app-icon></span>
+        <div class="data-state__body">
+          <span class="mono-label">LOAD FAILED · LISTENING.JSON</span>
+          <h2>题库没加载出来</h2>
+          <p class="data-state__message">{{ errorMessage }}</p>
+          <ul class="data-state__tips">
+            <li>确认 <code>public/mock/listening.json</code> 存在，文件名大小写要完全一致</li>
+            <li>JSON 里不能写注释，最后一项后面不能多逗号，引号要用英文的</li>
+            <li>按 F12 打开控制台，在 Network 面板能看到这条请求的真实状态码</li>
+          </ul>
+          <div class="data-state__actions">
+            <button class="button button--ink" type="button" @click="loadPaper">
+              <app-icon name="rotate" :size="15"></app-icon> 重新加载
+            </button>
+            <span class="mono-label">RETRY · 会重新请求一次 JSON</span>
+          </div>
+        </div>
+      </div>
+    </section>
 
-    <template v-else>
-    <div class="listening-layout">
+    <!-- ③ 加载成功：原来的听力页面，视觉与交互保持不变 -->
+    <div v-else class="listening-layout">
       <div class="listening-main">
         <section class="audio-card reveal" style="--i: 1">
           <span class="tape tape--audio" aria-hidden="true"></span>
@@ -32,7 +60,7 @@
             <span class="audio-card__badge"><span class="live-dot"></span>模拟音频</span>
           </div>
           <h2 class="audio-card__title">{{ paper.title }}</h2>
-          <p class="audio-card__subtitle">{{ paper.subtitle }}<span>·</span>城市树木的隐形价值</p>
+          <p class="audio-card__subtitle">{{ paper.subtitle }}</p>
 
           <div class="player">
             <button class="play-button" type="button" :aria-label="playing ? '暂停音频' : '播放音频'" @click="togglePlay">
@@ -59,7 +87,7 @@
           </div>
 
           <div class="audio-card__foot">
-            <span><app-icon name="headphones" :size="14"></app-icon> 使用浏览器语音模拟听力音频</span>
+            <span><app-icon name="headphones" :size="14"></app-icon> 使用浏览器语音模拟听力音频 · 题库来自 listening.json</span>
             <button type="button" class="text-link text-link--light" @click="transcriptOpen = !transcriptOpen" :disabled="!submitted">
               <app-icon :name="submitted ? 'reading' : 'lock'" :size="14"></app-icon>
               {{ submitted ? (transcriptOpen ? '收起原文' : '查看原文') : '提交后解锁原文' }}
@@ -68,7 +96,7 @@
         </section>
 
         <section v-if="submitted" class="result-banner reveal" style="--i: 2">
-          <div class="result-banner__score"><strong>{{ score }}</strong><span>/ {{ paper.questions.length }}</span></div>
+          <div class="result-banner__score"><strong>{{ score }}</strong><span>/ {{ questions.length }}</span></div>
           <div class="result-banner__copy">
             <span class="mono-label">RESULT</span>
             <strong>{{ scorePercent >= 80 ? '耳朵已经热起来了。' : '再听一遍，答案藏在转折词后面。' }}</strong>
@@ -88,7 +116,7 @@
             <span class="mono-label">CHOOSE THE BEST ANSWER</span>
           </div>
 
-          <article v-for="(question, qIndex) in paper.questions" :key="question.id" class="question-block">
+          <article v-for="(question, qIndex) in questions" :key="question.id" class="question-block">
             <div class="question-block__head">
               <span class="question-number">Q{{ qIndex + 1 }}</span>
               <h3>{{ question.prompt }}</h3>
@@ -117,7 +145,7 @@
           </article>
 
           <div class="question-card__foot">
-            <span class="answered-count"><b>{{ answeredCount }}</b> / {{ paper.questions.length }} 已作答</span>
+            <span class="answered-count"><b>{{ answeredCount }}</b> / {{ questions.length }} 已作答</span>
             <button v-if="!submitted" class="button button--ink" type="button" @click="submit">
               提交答案<app-icon name="send" :size="16"></app-icon>
             </button>
@@ -149,7 +177,7 @@
           </div>
           <div class="answer-sheet__grid">
             <button
-              v-for="(question, i) in paper.questions"
+              v-for="(question, i) in questions"
               :key="question.id"
               type="button"
               class="answer-dot"
@@ -186,7 +214,6 @@
         </section>
       </aside>
     </div>
-    </template>
   </div>
 </template>
 
@@ -204,16 +231,13 @@ export default {
       bars.push(Math.round(18 + Math.abs(Math.sin(i * 1.37)) * 54 + Math.abs(Math.cos(i * 0.61)) * 18));
     }
     return {
-      paper: {
-        code: "",
-        section: "",
-        title: "",
-        subtitle: "",
-        duration: 1,
-        transcript: "",
-        translation: "",
-        questions: []
-      },
+      // 题库不再写死导入：初始为 null，等 JSON 回来再赋值
+      paper: null,
+      // loading / ready / error 三态，模板据此显示骨架屏、错误卡片或正文
+      status: "loading",
+      errorMessage: "",
+      requestId: 0,
+      controller: null,
       bars,
       current: 0,
       elapsed: typeof store.state.listening.elapsed === "number" ? store.state.listening.elapsed : 0,
@@ -223,9 +247,7 @@ export default {
       transcriptOpen: false,
       translationOpen: false,
       speechUnsupportedNotified: false,
-      speech: null,
-      loading: true,
-      error: ""
+      speech: null
     };
   },
   computed: {
@@ -238,25 +260,31 @@ export default {
     submitted() {
       return this.progress.listening.submitted;
     },
+    // 数据还没回来时，所有依赖题目数量的计算都要兜底，否则会读 undefined 报错
+    questions() {
+      return this.paper ? this.paper.questions : [];
+    },
+    duration() {
+      return this.paper ? this.paper.duration : 0;
+    },
     answeredCount() {
-      return this.paper.questions.filter(
+      return this.questions.filter(
         (question) => this.answers[question.id] !== undefined && this.answers[question.id] !== null
       ).length;
     },
     score() {
-      return this.paper.questions.filter(
-        (question) => this.answers[question.id] === question.answer
-      ).length;
+      return this.questions.filter((question) => this.answers[question.id] === question.answer).length;
     },
     scorePercent() {
-      if (!this.paper.questions.length) return 0;
-      return Math.round((this.score / this.paper.questions.length) * 100);
+      if (!this.questions.length) return 0;
+      return Math.round((this.score / this.questions.length) * 100);
     },
     progressPercent() {
-      return Math.min(100, (this.current / this.paper.duration) * 100);
+      if (!this.duration) return 0;
+      return Math.min(100, (this.current / this.duration) * 100);
     },
     currentLabel() {
-      return `${formatDuration(this.current)} / ${formatDuration(this.paper.duration)}`;
+      return `${formatDuration(this.current)} / ${formatDuration(this.duration)}`;
     },
     elapsedLabel() {
       return formatDuration(this.elapsed);
@@ -265,42 +293,79 @@ export default {
       return Math.min(100, (this.elapsed / 480) * 100);
     }
   },
-  created() {
-    this.loadListening();
-  },
   mounted() {
+    this.loadPaper();
     this.timer = window.setInterval(() => this.tick(), 1000);
   },
   beforeDestroy() {
     if (this.timer) window.clearInterval(this.timer);
+    // 页面已经离开，把还在路上的请求取消掉，避免它回来时改一个已经不存在的页面
+    if (this.controller) this.controller.abort();
     this.progress.listening.elapsed = this.elapsed;
     this.stopSpeech();
   },
   methods: {
-    async loadListening() {
-      this.loading = true;
-      this.error = "";
+    /**
+     * 读取题库：加载中 → 成功 / 失败
+     * requestId 记住“这是第几次请求”，慢的旧请求回来时不会覆盖新结果。
+     */
+    async loadPaper() {
+      const requestId = (this.requestId += 1);
+      if (this.controller) this.controller.abort();
+      this.controller = new AbortController();
+      this.status = "loading";
+      this.errorMessage = "";
 
       try {
-        const data = await getListening();
-
-        if (!data || !Array.isArray(data.questions) || !data.questions.length) {
-          this.error = "暂无听力数据";
-          return;
-        }
-
-        this.paper = data;
-      } catch (err) {
-        this.error = err.message || "听力加载失败";
-      } finally {
-        this.loading = false;
+        const paper = await getListening({ signal: this.controller.signal });
+        if (requestId !== this.requestId || this._isDestroyed) return;
+        this.applyPaper(paper);
+        this.status = "ready";
+      } catch (error) {
+        if (requestId !== this.requestId || this._isDestroyed) return;
+        this.status = "error";
+        this.errorMessage = (error && error.message) || "未知错误，请重试。";
       }
+    },
+    /**
+     * 把 JSON 装进页面，并判断“这是不是同一套题”。
+     * paperId 变了（换了题库），上一套题的答案、交卷状态、计时必须清零，
+     * 否则会出现“新题配旧答案”的错位。
+     */
+    applyPaper(paper) {
+      this.paper = paper;
+      const state = this.progress.listening;
+      const switched = state.paperId !== paper.id;
+
+      if (switched) {
+        state.paperId = paper.id;
+        state.answers = {};
+        state.submitted = false;
+        state.elapsed = 0;
+        state.plays = 0;
+      }
+
+      this.dropStaleAnswers(paper);
+      this.current = 0;
+      this.elapsed = typeof state.elapsed === "number" ? state.elapsed : 0;
+      this.playing = false;
+      this.started = false;
+      this.transcriptOpen = false;
+      this.translationOpen = false;
+    },
+    /** 题库里删掉了某道题，localStorage 里对应 id 的旧答案也要一起清掉 */
+    dropStaleAnswers(paper) {
+      const ids = paper.questions.map((question) => question.id);
+      Object.keys(this.answers).forEach((id) => {
+        if (ids.indexOf(id) === -1) this.$delete(this.answers, id);
+      });
     },
     select(question, index) {
       if (this.submitted) return;
       this.$set(this.answers, question.id, index);
     },
     togglePlay() {
+      if (!this.paper) return;
       if (this.submitted) {
         notify({ message: "本题已提交，重置后可以重新播放。", type: "info", icon: "info" });
         return;
@@ -309,7 +374,7 @@ export default {
       else this.play();
     },
     play() {
-      if (this.current >= this.paper.duration) {
+      if (this.current >= this.duration) {
         this.current = 0;
         this.started = false;
       }
@@ -341,7 +406,7 @@ export default {
       this.playing = false;
     },
     speakTranscript() {
-      if (!("speechSynthesis" in window)) return;
+      if (!("speechSynthesis" in window) || !this.paper) return;
       this.speech = null;
       window.speechSynthesis.cancel();
       const utterance = new window.SpeechSynthesisUtterance(this.paper.transcript);
@@ -351,28 +416,29 @@ export default {
       this.speech = utterance;
       utterance.onend = () => {
         if (this.speech !== utterance) return;
-        if (this.current < this.paper.duration) this.current = this.paper.duration;
+        if (this.current < this.duration) this.current = this.duration;
         this.playing = false;
       };
       window.speechSynthesis.speak(utterance);
     },
     tick() {
-      if (this.submitted || this.loading || this.error) return;
+      // 只有“题目已经加载好且没交卷”才计时：加载中、加载失败的时间不该算进学习时长
+      if (this.status !== "ready" || this.submitted) return;
       this.elapsed += 1;
       if (this.elapsed % 5 === 0) this.progress.listening.elapsed = this.elapsed;
       if (!this.playing) return;
       this.current += 1;
-      if (this.current >= this.paper.duration) {
-        this.current = this.paper.duration;
+      if (this.current >= this.duration) {
+        this.current = this.duration;
         this.playing = false;
         this.stopSpeech();
       }
     },
     submit() {
       if (this.submitted) return;
-      if (this.answeredCount < this.paper.questions.length) {
+      if (this.answeredCount < this.questions.length) {
         notify({
-          message: `还有 ${this.paper.questions.length - this.answeredCount} 题未作答，先都选上吧。`,
+          message: `还有 ${this.questions.length - this.answeredCount} 题未作答，先都选上吧。`,
           type: "info",
           icon: "info"
         });
@@ -382,7 +448,7 @@ export default {
       this.progress.listening.submitted = true;
       this.progress.listening.elapsed = this.elapsed;
       notify({
-        message: `已交卷，得分 ${this.score} / ${this.paper.questions.length}。`,
+        message: `已交卷，得分 ${this.score} / ${this.questions.length}。`,
         type: "success",
         icon: "check"
       });

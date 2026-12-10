@@ -6,4 +6,6 @@ dist-ssr
 .vscode/*
 !.vscode/extensions.json
 ~$*
+# 旧版报告由 WPS 占用，保留本地但不入库
+docs/CET-Field-Notes-四模块融合实验报告.docx
 

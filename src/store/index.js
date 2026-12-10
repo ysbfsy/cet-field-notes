@@ -24,12 +24,14 @@ function defaults() {
       lastSession: 0
     },
     listening: {
+      paperId: "",
       answers: {},
       submitted: false,
       plays: 0,
       elapsed: 0
     },
     reading: {
+      paperId: "",
       answers: {},
       submitted: false,
       elapsed: 0,

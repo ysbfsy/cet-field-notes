@@ -2,7 +2,7 @@
 
 > 在线演示：<https://ysbfsy.github.io/cet-field-notes/>  
 > 项目仓库：<https://github.com/ysbfsy/cet-field-notes>  
-> 融合实验报告：[CET-Field-Notes-四模块融合实验报告.docx](docs/CET-Field-Notes-四模块融合实验报告.docx)
+> 融合实验报告：[CET-Field-Notes-四模块融合实验报告-最终版.docx](docs/CET-Field-Notes-四模块融合实验报告-最终版.docx)
 
 基于 **Vue 2.7.16** 的四六级学习工作台，已从单 HTML + CDN 版本重构为标准 Vue 2 工程：
 
@@ -19,12 +19,12 @@
 
 | 成员 | 负责模块 | 主要内容 |
 | --- | --- | --- |
-| （A） | 数据层 + 学习概览 | `public/mock/dashboard.json`、`src/api/study.js`、概览页异步数据流 |
-| （B） | 词汇 | 20 个核心词、3 个待复习词、词汇卡交互 |
-| （C） | 听力 + 阅读 | 两页的计时、答题、判分与统一数据接入 |
-| （D） | 写作 + 外壳 | 写作 JSON、写作页响应式样式、页脚团队信息 |
+| 杨硕（A） | 数据层 + 学习概览 | `public/mock/dashboard.json`、`src/api/study.js`、概览页异步数据流 |
+| 马宏艳（B） | 词汇 | 20 个核心词、3 个待复习词、词汇卡交互 |
+| 陈上哲（C） | 听力 + 阅读 | `study.js` 超时/校验、两页三态与防竞态、`paperId`、骨架屏样式 |
+| 郭怡轩（D） | 写作 + 外壳 | 写作 JSON、写作页响应式样式、页脚团队信息 |
 
-> 说明：C提交的是 backup 版本，源代码与基线一致，未检测到独立页面增量；融合版保留其负责的听力/阅读模块，并统一接入 JSON 数据层。
+> 说明：陈上哲的完整提交包含 8 个差异文件（`src/api/study.js`、`src/store/index.js`、两个 View、两个 JSON、`css/app.css`、`css/responsive.css`），已全部合入。
 
 ## 运行
 
@@ -106,7 +106,7 @@ cet-field-notes/
 - [正式表格版源文件 HTML](docs/architecture-formal.html)：可编辑的表格版流程图，修改后用浏览器重新截图即可。
 - [卡片版架构图 PNG](docs/architecture.png)：视觉更轻的展示版，适合 PPT。
 - [卡片版源文件 HTML](docs/architecture.html)：卡片版的可编辑源文件。
-- [四模块融合实验报告 DOCX](docs/CET-Field-Notes-四模块融合实验报告.docx)：包含分工核对、数据流、四个模块实现、交互矩阵、融合冲突、测试截图和复现命令。
+- [四模块融合实验报告 DOCX](docs/CET-Field-Notes-四模块融合实验报告-最终版.docx)：包含分工核对、数据流、四个模块实现、交互矩阵、融合冲突、测试截图和复现命令。
 - [Vue 2 实现说明 DOCX](docs/CET-Field-Notes-Vue2-实现说明.docx)：早期按课程模板整理的技术说明，数据层部分以本 README 和融合报告为准。
 
 ## 快捷键

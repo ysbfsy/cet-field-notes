@@ -2863,3 +2863,180 @@ kbd {
   font-size: 10.5px;
   line-height: 1.7;
 }
+
+/* ==========================================================================
+   Data state · 加载中 / 加载失败
+   听力、阅读两页共用。颜色、描边、硬阴影全部复用现有 token，
+   保证和卡片、按钮是同一套视觉语言，不额外引入新的风格。
+   ========================================================================== */
+.data-state {
+  position: relative;
+}
+
+.data-state__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 292px;
+  align-items: start;
+  gap: 20px;
+}
+
+.data-state__grid--reading {
+  grid-template-columns: minmax(0, 1.15fr) minmax(390px, 0.85fr);
+}
+
+.data-state__col {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  min-width: 0;
+}
+
+.skeleton {
+  position: relative;
+  overflow: hidden;
+  background: rgba(23, 35, 58, 0.07);
+  border: 1px solid var(--line-soft);
+  border-radius: var(--radius);
+}
+
+.skeleton::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  transform: translateX(-100%);
+  background: linear-gradient(90deg, transparent, rgba(251, 247, 237, 0.85), transparent);
+  animation: skeleton-sweep 1.5s ease-in-out infinite;
+}
+
+@keyframes skeleton-sweep {
+  to {
+    transform: translateX(100%);
+  }
+}
+
+.skeleton--audio {
+  height: 236px;
+  background: rgba(23, 35, 58, 0.12);
+}
+
+.skeleton--passage {
+  height: 190px;
+}
+
+.skeleton--question {
+  height: 150px;
+}
+
+.skeleton--side {
+  height: 132px;
+}
+
+.skeleton--line {
+  height: 15px;
+}
+
+.skeleton--short {
+  height: 82px;
+}
+
+.skeleton--line.skeleton--short {
+  width: 62%;
+  height: 15px;
+}
+
+.data-state__hint {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 16px;
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.data-state--error .data-state__card {
+  display: flex;
+  align-items: flex-start;
+  gap: 18px;
+  padding: 24px 26px;
+  border-left: 4px solid var(--coral);
+}
+
+.data-state__badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+  width: 36px;
+  height: 36px;
+  color: var(--coral);
+  background: var(--coral-soft);
+  border: 1px solid var(--coral);
+  border-radius: 50%;
+}
+
+.data-state__body {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  min-width: 0;
+}
+
+.data-state__body h2 {
+  font-family: var(--font-display);
+  font-size: 21px;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+}
+
+.data-state__message {
+  color: var(--text);
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.data-state__tips {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.65;
+}
+
+.data-state__tips li {
+  position: relative;
+  padding-left: 14px;
+}
+
+.data-state__tips li::before {
+  content: "—";
+  position: absolute;
+  left: 0;
+  color: var(--coral);
+}
+
+.data-state__tips code {
+  padding: 1px 5px;
+  background: var(--paper-deep);
+  border-radius: 2px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+}
+
+.data-state__actions {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+  margin-top: 6px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .skeleton::after {
+    animation: none;
+  }
+}
+
