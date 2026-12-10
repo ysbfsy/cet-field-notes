@@ -1,0 +1,24 @@
+{
+  "name": "cet-field-notes",
+  "version": "2.0.0",
+  "private": true,
+  "type": "module",
+  "description": "CET Field Notes — Vue 2.7 四六级学习手账",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "vue": "2.7.16",
+    "vue-router": "3.6.5"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-vue2": "^2.3.3",
+    "vite": "^4.5.0",
+    "vue-template-compiler": "2.7.16"
+  },
+  "engines": {
+    "node": ">=16.0.0"
+  }
+}

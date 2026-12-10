@@ -1,0 +1,48 @@
+{
+  "code": "LISTENING / 03",
+  "section": "Section C · Lecture",
+  "title": "The Hidden Life of Urban Trees",
+  "subtitle": "城市树木的隐形价值",
+  "duration": 42,
+  "accent": "#d8f24b",
+  "transcript": "Good morning, everyone. Today I want to talk about something we often take for granted: the trees that line our city streets. A single mature tree can absorb as much as forty pounds of pollutants each year. More importantly, it provides shade that lowers surface temperatures by up to ten degrees. But urban trees are under pressure. Construction, drought, and limited soil space all shorten their lives. Some cities are now planting what they call \"tree corridors\" — continuous strips of greenery that connect parks and allow wildlife to move safely. The lesson is simple: a tree is not street decoration. It is infrastructure.",
+  "translation": "大家早上好。今天我想谈谈我们常常视为理所当然的东西：街道两旁的树木。一棵成熟的树每年可以吸收多达四十磅污染物。更重要的是，它提供的树荫能让地表温度降低多达十度。但城市树木正承受压力。施工、干旱和有限的土壤空间都会缩短它们的寿命。一些城市正在种植所谓的“树廊”——连接公园、让野生动物安全迁徙的连续绿带。道理很简单：树不是街道装饰，而是基础设施。",
+  "questions": [
+    {
+      "id": "l1",
+      "prompt": "What is the main purpose of the talk?",
+      "options": [
+        "To compare rural and urban environments.",
+        "To stress the value of urban trees as infrastructure.",
+        "To explain how to grow trees in dry climates.",
+        "To criticise the design of modern parks."
+      ],
+      "answer": 1,
+      "explanation": "讲座结尾直接点题：A tree is not street decoration. It is infrastructure. 前面列举的净化空气、降温、树廊都是论据。"
+    },
+    {
+      "id": "l2",
+      "prompt": "According to the speaker, what shortens the lives of urban trees?",
+      "options": [
+        "A lack of public interest.",
+        "Too much rainfall in summer.",
+        "Construction and limited soil space.",
+        "Competition from other plants."
+      ],
+      "answer": 2,
+      "explanation": "原文明确列出：Construction, drought, and limited soil space all shorten their lives. 选项 C 是原文的同义复现。"
+    },
+    {
+      "id": "l3",
+      "prompt": "What are \"tree corridors\" designed to do?",
+      "options": [
+        "Separate parks from residential areas.",
+        "Provide wood for city construction.",
+        "Connect green spaces and help wildlife move safely.",
+        "Reduce the number of trees in city centres."
+      ],
+      "answer": 2,
+      "explanation": "\"tree corridors\" 后的同位语给出定义：continuous strips of greenery that connect parks and allow wildlife to move safely."
+    }
+  ]
+}

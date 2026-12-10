@@ -1,0 +1,52 @@
+{
+  "code": "READING / 04",
+  "section": "CET-6 · Passage One",
+  "title": "Why We Should Learn to Be Bored",
+  "subtitle": "我们为什么需要学会无聊",
+  "readTime": 8,
+  "wordCount": 318,
+  "paragraphs": [
+    "For most of human history, boredom was simply part of the weather of the mind. A long afternoon, a slow journey, a queue with nothing to read — these were ordinary conditions of being alive. Nobody expected every minute to be entertaining, and nobody treated emptiness as a problem that needed solving.",
+    "The modern economy has declared war on that empty space. A phone buzzes in every pocket; a screen waits on every wall. We fill the smallest gaps with headlines, notifications and short videos, and we have come to regard the absence of stimulation as a failure of the day. Yet the very restlessness we are trying to escape may be doing something useful.",
+    "Psychologists distinguish between two kinds of boredom. The first is passive: we feel stuck, helpless and unable to focus. The second is active: the mind is restless because it is searching for something worth doing. Active boredom is uncomfortable, but it is also generative. When the usual distractions are removed, the brain begins to wander, connecting ideas that had no obvious relationship before. Many writers and scientists describe their best insights arriving during a walk, a shower, or a long wait — never during a scroll.",
+    "The answer is not to romanticise boredom or to ban every screen. It is to make a little room for it. Leave the phone in another room for twenty minutes. Take the route without a podcast. Sit with the unfinished thought instead of reaching for a new input. In a culture that treats attention as a resource to be harvested, choosing to be bored for a while is a quiet act of independence."
+  ],
+  "questions": [
+    {
+      "id": "r1",
+      "prompt": "What does the author suggest about boredom in paragraph 1?",
+      "options": [
+        "It was invented by modern technology.",
+        "It was once accepted as a normal part of life.",
+        "It has always been considered a disease.",
+        "It disappeared in the pre-industrial era."
+      ],
+      "answer": 1,
+      "explanation": "第一段说 boredom was simply part of the weather of the mind，并强调没有人把空闲当成需要解决的问题，即过去被视为生活的常态。"
+    },
+    {
+      "id": "r2",
+      "prompt": "What does the phrase \"declared war on that empty space\" refer to?",
+      "options": [
+        "The effort to make every idle moment stimulating.",
+        "The campaign to build more public parks.",
+        "The rejection of all forms of entertainment.",
+        "The growing length of the working day."
+      ],
+      "answer": 0,
+      "explanation": "第二段随后解释：We fill the smallest gaps with headlines, notifications and short videos，说明现代经济在努力填满每一个空闲瞬间。"
+    },
+    {
+      "id": "r3",
+      "prompt": "What is the author's attitude towards boredom?",
+      "options": [
+        "It should be eliminated through technology.",
+        "It is a sign of personal failure.",
+        "It should be accepted as a useful mental state.",
+        "It is only valuable for creative professionals."
+      ],
+      "answer": 2,
+      "explanation": "作者区分了被动无聊与主动无聊，认为后者具有生成性，并在结尾建议 make a little room for it，态度是接纳并善用。"
+    }
+  ]
+}

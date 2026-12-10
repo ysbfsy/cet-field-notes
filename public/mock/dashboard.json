@@ -1,0 +1,101 @@
+{
+  "updatedAt": "2026-12-10 08:30",
+  "weekly": [
+    {
+      "label": "一",
+      "value": 42
+    },
+    {
+      "label": "二",
+      "value": 28
+    },
+    {
+      "label": "三",
+      "value": 54
+    },
+    {
+      "label": "四",
+      "value": 99,
+      "today": true
+    },
+    {
+      "label": "五",
+      "value": 0,
+      "future": true
+    },
+    {
+      "label": "六",
+      "value": 0,
+      "future": true
+    },
+    {
+      "label": "日",
+      "value": 0,
+      "future": true
+    }
+  ],
+  "moduleMeta": {
+    "vocabulary": {
+      "progress": 64,
+      "note": "待复习 18 词",
+      "meta": "1,248 / 1,960"
+    },
+    "listening": {
+      "progress": 78,
+      "note": "正确率 78%",
+      "meta": "12 / 38 篇"
+    },
+    "reading": {
+      "progress": 82,
+      "note": "正确率 82%",
+      "meta": "9 / 24 篇"
+    },
+    "writing": {
+      "progress": 46,
+      "note": "本周 2 篇",
+      "meta": "6 篇草稿"
+    }
+  },
+  "reviewWords": [
+    {
+      "word": "substantial",
+      "phonetic": "/səbˈstænʃl/",
+      "pos": "adj.",
+      "meaning": "大量的；实质的；重大的",
+      "example": "We have made substantial progress in this project.",
+      "exampleCn": "我们在这个项目上取得了重大进展。",
+      "collocation": "substantial change / substantial amount",
+      "hook": "sub（under）+ stant（stand）→ 站得住、分量足",
+      "level": "CET-6",
+      "tag": "高频"
+    },
+    {
+      "word": "perspective",
+      "phonetic": "/pəˈspektɪv/",
+      "pos": "n.",
+      "meaning": "视角；观点；远景",
+      "example": "Try to see the problem from a different perspective.",
+      "exampleCn": "试着换一个角度看待这个问题。",
+      "collocation": "from one’s perspective",
+      "hook": "per（through）+ spect（look）→ 看透、视角",
+      "level": "CET-6",
+      "tag": "阅读"
+    },
+    {
+      "word": "indispensable",
+      "phonetic": "/ˌɪndɪˈspensəbl/",
+      "pos": "adj.",
+      "meaning": "不可或缺的，必不可少的",
+      "example": "Books are indispensable for our lifelong learning.",
+      "exampleCn": "书籍对我们的终身学习必不可少。",
+      "collocation": "indispensable to / for",
+      "hook": "in（not）+ dispens（separate）→ 不能分开",
+      "level": "CET-6",
+      "tag": "写作"
+    }
+  ],
+  "quote": {
+    "text": "The secret of getting ahead is getting started.",
+    "cn": "领先的秘诀，是先开始。"
+  }
+}

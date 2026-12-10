@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>CET Field Notes · Vue 2 工程结构图（正式表格版）</title>
+<style>
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0;
+    width: 1600px;
+    height: 1000px;
+    background: #ffffff;
+    color: #111111;
+    font-family: "Times New Roman", "SimSun", "Songti SC", serif;
+  }
+  .canvas {
+    position: relative;
+    width: 1600px;
+    height: 1000px;
+    overflow: hidden;
+    background: #ffffff;
+  }
+  .title {
+    position: absolute;
+    left: 40px;
+    top: 28px;
+    margin: 0;
+    font-family: "SimHei", "Microsoft YaHei", sans-serif;
+    font-size: 22px;
+    font-weight: 700;
+    line-height: 1.25;
+    letter-spacing: 0.01em;
+  }
+  .meta {
+    position: absolute;
+    left: 41px;
+    top: 65px;
+    color: #555;
+    font-size: 10.5px;
+    letter-spacing: 0.01em;
+  }
+  .legend {
+    position: absolute;
+    right: 42px;
+    top: 43px;
+    display: flex;
+    align-items: center;
+    gap: 22px;
+    color: #333;
+    font-size: 10px;
+  }
+  .legend span { display: inline-flex; align-items: center; gap: 7px; }
+  .legend i { display: inline-block; width: 38px; height: 0; border-top: 1px solid #111; }
+  .legend i.dash { border-top-style: dashed; }
+
+  .sheet {
+    position: absolute;
+    left: 40px;
+    top: 100px;
+    width: 1520px;
+    height: 783px;
+    z-index: 0;
+    background: #ffffff;
+    border: 2px solid #111111;
+  }
+  .header-cell {
+    position: absolute;
+    z-index: 1;
+    top: 100px;
+    height: 48px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #f2f2f2;
+    border-bottom: 1px solid #111;
+    font-family: "SimHei", "Microsoft YaHei", sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+  }
+  .header-cell--1 { left: 40px; width: 360px; border-right: 1px solid #111; }
+  .header-cell--2 { left: 400px; width: 610px; border-right: 1px solid #111; }
+  .header-cell--3 { left: 1010px; width: 550px; }
+
+  .vline {
+    position: absolute;
+    top: 148px;
+    width: 1px;
+    height: 645px;
+    background: #111;
+    z-index: 1;
+  }
+  .vline--1 { left: 400px; }
+  .vline--2 { left: 1010px; }
+  .hline-footer {
+    position: absolute;
+    left: 40px;
+    top: 793px;
+    width: 1520px;
+    height: 1px;
+    background: #111;
+    z-index: 1;
+  }
+  .footer-label {
+    position: absolute;
+    z-index: 1;
+    left: 40px;
+    top: 794px;
+    width: 150px;
+    height: 89px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 3px;
+    background: #f2f2f2;
+    border-right: 1px solid #111;
+    font-family: "SimHei", "Microsoft YaHei", sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    text-align: center;
+  }
+  .footer-label small {
+    color: #555;
+    font-family: "Times New Roman", "SimSun", serif;
+    font-size: 9.5px;
+    font-weight: 400;
+  }
+
+  .box {
+    position: absolute;
+    z-index: 3;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    padding: 4px 8px;
+    background: #ffffff;
+    border: 1px solid #111111;
+    border-radius: 0;
+    text-align: center;
+    line-height: 1.3;
+  }
+  .box b {
+    display: block;
+    font-family: "Times New Roman", "SimSun", serif;
+    font-size: 13.5px;
+    font-weight: 700;
+    letter-spacing: 0.01em;
+    word-break: keep-all;
+  }
+  .box small {
+    display: block;
+    color: #555;
+    font-family: "Times New Roman", "SimSun", serif;
+    font-size: 9.8px;
+    line-height: 1.35;
+    word-break: keep-all;
+  }
+  .box .mono {
+    font-family: Consolas, "Courier New", monospace;
+    font-size: 12.5px;
+    font-weight: 600;
+  }
+
+  .note {
+    position: absolute;
+    z-index: 2;
+    color: #444;
+    font-size: 10.2px;
+    line-height: 1.7;
+  }
+  .note strong {
+    color: #111;
+    font-family: "SimHei", "Microsoft YaHei", sans-serif;
+    font-size: 10.5px;
+    font-weight: 700;
+  }
+
+  .step {
+    position: absolute;
+    z-index: 3;
+    top: 817px;
+    width: 150px;
+    height: 42px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 3px 6px;
+    background: #fff;
+    border: 1px solid #111;
+    font-family: Consolas, "Courier New", monospace;
+    font-size: 11px;
+    font-weight: 600;
+    line-height: 1.25;
+    text-align: center;
+  }
+  .step em {
+    position: absolute;
+    top: 3px;
+    left: 5px;
+    color: #888;
+    font-family: "Times New Roman", serif;
+    font-size: 8px;
+    font-style: normal;
+    font-weight: 400;
+  }
+
+  .edge-label {
+    position: absolute;
+    z-index: 5;
+    padding: 0 4px;
+    color: #333;
+    background: #ffffff;
+    font-size: 9.5px;
+    line-height: 1.2;
+    white-space: nowrap;
+    transform: translate(-50%, -50%);
+  }
+  .footnote {
+    position: absolute;
+    left: 41px;
+    top: 911px;
+    color: #555;
+    font-size: 9.8px;
+    letter-spacing: 0.01em;
+  }
+</style>
+</head>
+<body>
+<div class="canvas">
+
+  <h1 class="title">图 1　CET Field Notes（Vue 2）工程结构与调用关系</h1>
+  <div class="meta">项目：cet-field-notes-merged　|　技术栈：Vue 2.7.16 / Vue Router 3 / Vite 4.5　|　数据：public/mock/*.json</div>
+  <div class="legend">
+    <span><i></i>当前实现</span>
+    <span><i class="dash"></i>后续接入</span>
+  </div>
+
+  <div class="sheet"></div>
+  <div class="header-cell header-cell--1">一、构建与启动</div>
+  <div class="header-cell header-cell--2">二、Vue 2 应用运行</div>
+  <div class="header-cell header-cell--3">三、数据接口与本地 Mock</div>
+  <div class="vline vline--1"></div>
+  <div class="vline vline--2"></div>
+  <div class="hline-footer"></div>
+  <div class="footer-label">页面加载顺序<small>一次 Dashboard 访问</small></div>
+
+  <!-- COLUMN 1 -->
+  <div class="box" style="left:80px;top:175px;width:280px;height:52px;">
+    <b class="mono">package.json / npm</b>
+    <small>依赖与脚本管理</small>
+  </div>
+  <div class="box" style="left:80px;top:255px;width:280px;height:52px;">
+    <b>Vite 4.5</b>
+    <small>开发服务器 / 生产构建</small>
+  </div>
+  <div class="box" style="left:80px;top:335px;width:280px;height:52px;">
+    <b class="mono">@vitejs/plugin-vue2</b>
+    <small>编译 .vue 单文件组件</small>
+  </div>
+  <div class="box" style="left:80px;top:415px;width:280px;height:48px;">
+    <b class="mono">dist/</b>
+    <small>静态部署产物</small>
+  </div>
+  <div class="note" style="left:82px;top:505px;width:276px;">
+    <strong>说明：</strong>npm 安装依赖，Vite 编译 Vue SFC；开发阶段由 5173 端口提供页面与 public/mock 数据，构建阶段输出 dist/。
+  </div>
+
+  <!-- COLUMN 2 -->
+  <div class="box" style="left:430px;top:175px;width:150px;height:50px;">
+    <b class="mono">index.html</b>
+    <small>Vite 入口</small>
+  </div>
+  <div class="box" style="left:620px;top:175px;width:160px;height:50px;">
+    <b class="mono">src/main.js</b>
+    <small>创建 Vue 根实例</small>
+  </div>
+  <div class="box" style="left:810px;top:175px;width:150px;height:50px;">
+    <b>App.vue</b>
+    <small>侧栏 / 顶栏 / 路由出口</small>
+  </div>
+
+  <div class="box" style="left:430px;top:255px;width:150px;height:48px;">
+    <b>Vue 2.7.16</b>
+    <small>视图框架</small>
+  </div>
+  <div class="box" style="left:620px;top:255px;width:160px;height:48px;">
+    <b>Vue Router 3</b>
+    <small>hash 路由</small>
+  </div>
+  <div class="box" style="left:810px;top:255px;width:150px;height:48px;">
+    <b class="mono">css/*.css</b>
+    <small>设计系统 / 响应式</small>
+  </div>
+
+  <div class="box" style="left:430px;top:355px;width:160px;height:54px;">
+    <b class="mono">store/index.js</b>
+    <small>Vue.observable + 学习进度</small>
+  </div>
+  <div class="box" style="left:620px;top:355px;width:160px;height:54px;">
+    <b class="mono">views/*.vue</b>
+    <small>5 个学习页面</small>
+  </div>
+
+  <div class="box" style="left:430px;top:455px;width:160px;height:50px;">
+    <b>localStorage</b>
+    <small>计时 / 答题 / 草稿</small>
+  </div>
+  <div class="box" style="left:810px;top:455px;width:150px;height:54px;">
+    <b class="mono">components/*.vue</b>
+    <small>侧栏 / 顶栏 / Toast</small>
+  </div>
+  <div class="note" style="left:620px;top:525px;width:340px;">
+    <strong>页面统一：</strong><span style="font-family:Consolas,monospace;font-size:9.8px;">created()</span> → 调用 API → loading / error / 正常渲染。
+  </div>
+
+  <!-- COLUMN 3 -->
+  <div class="note" style="left:1050px;top:185px;width:360px;">
+    <strong>读取原则：</strong>页面不直接 import 数据文件，只调用 <span style="font-family:Consolas,monospace;">src/api/study.js</span> 暴露的请求函数。
+  </div>
+
+  <div class="box" style="left:1050px;top:355px;width:200px;height:54px;">
+    <b class="mono">src/api/study.js</b>
+    <small>getDashboard / getVocabulary ...</small>
+  </div>
+  <div class="box" style="left:1290px;top:355px;width:120px;height:54px;">
+    <b class="mono">fetch()</b>
+    <small>浏览器请求</small>
+  </div>
+
+  <div class="box" style="left:1050px;top:455px;width:360px;height:105px;">
+    <b class="mono">public/mock/*.json</b>
+    <div style="margin-top:4px;color:#444;font-family:Consolas,monospace;font-size:10px;line-height:1.55;text-align:center;">
+      dashboard.json　vocabulary.json<br>
+      listening.json　reading.json<br>
+      writing.json
+    </div>
+  </div>
+
+  <div class="box" style="left:1050px;top:600px;width:360px;height:50px;border-style:dashed;">
+    <b style="font-size:12.5px;">真实 REST API</b>
+    <small>后续接入 / 生产环境</small>
+  </div>
+
+  <div class="note" style="left:1050px;top:685px;width:360px;">
+    <strong>替换点：</strong>保持 <span style="font-family:Consolas,monospace;">src/api/study.js</span> 的函数签名不变，仅替换 <span style="font-family:Consolas,monospace;">getJson()</span> 的地址与实现。
+  </div>
+
+  <!-- ARROWS -->
+  <svg width="1600" height="1000" viewBox="0 0 1600 1000" style="position:absolute;inset:0;z-index:2;pointer-events:none;">
+    <defs>
+      <marker id="arrow" markerWidth="8" markerHeight="8" refX="6.5" refY="4" orient="auto" markerUnits="strokeWidth">
+        <path d="M0,0 L8,4 L0,8 z" fill="#111"></path>
+      </marker>
+      <marker id="arrow-start" markerWidth="8" markerHeight="8" refX="1.5" refY="4" orient="auto" markerUnits="strokeWidth">
+        <path d="M8,0 L0,4 L8,8 z" fill="#111"></path>
+      </marker>
+    </defs>
+    <g fill="none" stroke="#111" stroke-width="1" stroke-linecap="square" stroke-linejoin="miter">
+      <!-- build -->
+      <path d="M220 227 V255" marker-end="url(#arrow)"></path>
+      <path d="M220 307 V335" marker-end="url(#arrow)"></path>
+      <path d="M220 387 V415" marker-end="url(#arrow)"></path>
+
+      <!-- entry -->
+      <path d="M580 200 H620" marker-end="url(#arrow)"></path>
+      <path d="M780 200 H810" marker-end="url(#arrow)"></path>
+      <path d="M700 225 V255" marker-end="url(#arrow)"></path>
+      <path d="M580 279 H620" marker-end="url(#arrow)"></path>
+      <path d="M800 225 V240 H885 V255" marker-end="url(#arrow)"></path>
+
+      <!-- router / views -->
+      <path d="M700 303 V355" marker-end="url(#arrow)"></path>
+      <path d="M885 303 V325 H770 V355" stroke-dasharray="4 4" marker-end="url(#arrow)"></path>
+      <path d="M620 382 H590" marker-end="url(#arrow)"></path>
+      <path d="M510 409 V455" marker-start="url(#arrow-start)" marker-end="url(#arrow)"></path>
+      <path d="M780 409 V430 H885 V455" marker-end="url(#arrow)"></path>
+
+      <!-- data -->
+      <path d="M780 382 H1050" marker-end="url(#arrow)"></path>
+      <path d="M1250 382 H1290" marker-end="url(#arrow)"></path>
+      <path d="M1350 409 V455" marker-end="url(#arrow)"></path>
+      <path d="M1230 560 V600" stroke-dasharray="5 4" marker-end="url(#arrow)"></path>
+
+      <!-- footer -->
+      <path d="M355 838 H385" marker-end="url(#arrow)"></path>
+      <path d="M535 838 H565" marker-end="url(#arrow)"></path>
+      <path d="M715 838 H745" marker-end="url(#arrow)"></path>
+      <path d="M895 838 H925" marker-end="url(#arrow)"></path>
+      <path d="M1075 838 H1105" marker-end="url(#arrow)"></path>
+      <path d="M1255 838 H1285" marker-end="url(#arrow)"></path>
+    </g>
+  </svg>
+
+  <!-- EDGE LABELS -->
+  <div class="edge-label" style="left:600px;top:188px;">挂载</div>
+  <div class="edge-label" style="left:795px;top:188px;">挂载</div>
+  <div class="edge-label" style="left:710px;top:242px;">初始化</div>
+  <div class="edge-label" style="left:600px;top:268px;">注册</div>
+  <div class="edge-label" style="left:842px;top:238px;">引入 CSS</div>
+  <div class="edge-label" style="left:712px;top:330px;">路由匹配</div>
+  <div class="edge-label" style="left:800px;top:315px;">全局样式</div>
+  <div class="edge-label" style="left:606px;top:395px;">进度</div>
+  <div class="edge-label" style="left:520px;top:432px;">持久化</div>
+  <div class="edge-label" style="left:832px;top:432px;">组合</div>
+  <div class="edge-label" style="left:915px;top:370px;">getX()</div>
+  <div class="edge-label" style="left:1270px;top:370px;">调用</div>
+  <div class="edge-label" style="left:1360px;top:432px;">读取</div>
+  <div class="edge-label" style="left:1240px;top:580px;">生产环境替换</div>
+
+  <!-- LOAD ORDER -->
+  <div class="step" style="left:205px;"><em>01</em>index.html</div>
+  <div class="step" style="left:385px;"><em>02</em>src/main.js</div>
+  <div class="step" style="left:565px;"><em>03</em>App.vue</div>
+  <div class="step" style="left:745px;"><em>04</em>Vue Router 3</div>
+  <div class="step" style="left:925px;"><em>05</em>views/*.vue</div>
+  <div class="step" style="left:1105px;"><em>06</em>api/study.js</div>
+  <div class="step" style="left:1285px;"><em>07</em>mock JSON</div>
+
+  <div class="footnote">注：实线表示当前实现，虚线表示后续接入；页面内容均通过 src/api/study.js 读取 public/mock/*.json。</div>
+</div>
+</body>
+</html>

@@ -1,0 +1,11 @@
+/*
+ * The design-system styles currently live in /css (shared with the previous
+ * buildless version). They are imported directly from src/main.js:
+ *
+ *   import "../css/app.css";
+ *   import "../css/views.css";
+ *   import "../css/responsive.css";
+ *
+ * This file is kept as a conventional styles entry point for future
+ * component-scoped or design-token-only styles.
+ */
