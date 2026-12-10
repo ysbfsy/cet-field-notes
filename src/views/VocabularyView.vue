@@ -4,7 +4,7 @@
       <div class="kicker"><span class="live-dot"></span>DRILL 02 / VOCABULARY<span class="kicker__sep">/</span>SPACED REPETITION</div>
       <div class="view-head__row">
         <h1 class="page-title page-title--view">词汇闪卡<span class="page-title__en">Vocabulary Drill</span></h1>
-        <div class="view-head__note"><span class="mono-label">20 WORDS</span><strong>核心高频 · 学术场景</strong></div>
+        <div class="view-head__note"><span class="mono-label">B · 马宏艳 / 20 WORDS</span><strong>words.json · 2026-12-10 更新</strong></div>
       </div>
     </header>
 
@@ -22,8 +22,8 @@
     <template v-else>
     <div class="deck-strip reveal" style="--i: 1">
       <div class="deck-strip__title">
-        <span class="mono-label">DECK / 20</span>
-        <strong>核心高频词 · 20 词</strong>
+        <span class="mono-label">DECK / 20 · B 新版</span>
+        <strong>马宏艳词表 · 20 词</strong>
       </div>
       <div class="deck-strip__stats">
         <span><b>{{ total }}</b> 本组</span>
