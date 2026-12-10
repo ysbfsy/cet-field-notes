@@ -1,0 +1,31 @@
+{
+  "code": "WRITING / 05",
+  "section": "CET-4 / CET-6 · Part I",
+  "title": "The Value of Lifelong Learning",
+  "titleCn": "终身学习的价值",
+  "prompt": "Directions: For this part, you are allowed 30 minutes to write an essay on the value of lifelong learning. You should write at least 150 words but no more than 200 words.",
+  "promptCn": "说明：本部分限时 30 分钟，请围绕“终身学习的价值”写一篇短文，词数 150–200 词。",
+  "minutes": 30,
+  "minWords": 150,
+  "maxWords": 200,
+  "outline": [
+    { "label": "开头", "hint": "用时代变化切入，给出明确立场" },
+    { "label": "主体", "hint": "两个理由，各配一个具体例证" },
+    { "label": "结尾", "hint": "回扣主题，给出行动建议" }
+  ],
+  "phrases": [
+    "In an age when change is the only constant, ...",
+    "It is widely acknowledged that ...",
+    "A case in point is ...",
+    "What matters most is not ... but ...",
+    "From my perspective, ...",
+    "Only by ... can we ..."
+  ],
+  "checks": [
+    "首段有清晰的立场句",
+    "两个分论点都有例证支撑",
+    "至少使用 3 个衔接词",
+    "结尾回扣主题，没有引入新观点"
+  ],
+  "sample": "In an age when technology reshapes entire industries overnight, the ability to keep learning has become a basic survival skill rather than a luxury. I firmly believe that lifelong learning is valuable both to individuals and to society. For one thing, it keeps us adaptable. A worker who learns to use new tools can move with the market instead of being left behind. A case in point is the growing demand for digital skills, which has allowed many people to change careers in midlife. For another, learning gives life a sense of direction. Whether it is a new language or a craft, the process reminds us that we are still growing. From my perspective, the goal is not to collect certificates but to remain curious. Only by treating learning as a habit can we face an uncertain future with confidence."
+}
