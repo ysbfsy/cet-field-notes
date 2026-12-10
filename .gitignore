@@ -8,4 +8,6 @@ dist-ssr
 ~$*
 # 旧版报告由 WPS 占用，保留本地但不入库
 docs/CET-Field-Notes-四模块融合实验报告.docx
+# 本地解压副本，避免重复入库
+cet-field-notes-merged/
 
